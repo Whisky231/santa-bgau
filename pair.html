@@ -1,0 +1,63 @@
+<!doctype html>
+<html lang="ru">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="robots" content="noindex, nofollow">
+<title>Твой подопечный · Тайный Санта БГАУ</title>
+<meta name="theme-color" content="#070b1c">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'%3E%3Ctext y='.9em' font-size='88'%3E%F0%9F%8E%81%3C/text%3E%3C/svg%3E">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=Unbounded:wght@500;600;700&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="assets/styles.css?v=9">
+</head>
+<body class="pair-page">
+
+<div class="bg" aria-hidden="true">
+  <div class="bg-aurora bg-aurora--1"></div>
+  <div class="bg-aurora bg-aurora--2"></div>
+  <div class="bg-aurora bg-aurora--3"></div>
+  <div class="bg-grid"></div>
+</div>
+<div class="snow" aria-hidden="true"><canvas id="snowCanvas"></canvas></div>
+
+<header class="pair-topbar">
+  <a class="brand" href="index.html">
+    <span class="brand-mark" aria-hidden="true">🎁</span>
+    <span class="brand-text">Тайный Санта<small>Брянский ГАУ</small></span>
+  </a>
+  <a class="btn btn--ghost btn--sm" href="index.html">На главную</a>
+</header>
+
+<main class="pair-main">
+  <div class="pair-shell" id="pairArea" aria-live="polite">
+
+    <!-- загрузка -->
+    <div class="pair-card" id="loadingCard">
+      <div class="pair-label">Твой подопечный</div>
+      <div class="pair-name" style="opacity:.35">Загружаем…</div>
+      <div style="margin-top:24px;display:grid;gap:12px">
+        <div class="pair-skeleton" style="width:62%"></div>
+        <div class="pair-skeleton" style="width:84%"></div>
+        <div class="pair-skeleton" style="width:48%"></div>
+        <div class="pair-skeleton" style="width:72%"></div>
+      </div>
+    </div>
+
+  </div>
+</main>
+
+<footer class="footer" style="margin-top:0;border-top:none;background:none">
+  <div class="container" style="text-align:center">
+    <p class="muted" style="font-size:12px">
+      Личная страница по секретному токену. Не пересылай ссылку — это твоя пара.
+    </p>
+  </div>
+</footer>
+
+<script src="assets/config.js?v=9"></script>
+<script src="assets/snow.js?v=9"></script>
+<script src="assets/pair.js?v=9"></script>
+</body>
+</html>

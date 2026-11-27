@@ -1,0 +1,380 @@
+<!doctype html>
+<html lang="ru">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Тайный Санта · Волонтёры Брянского ГАУ</title>
+<meta name="description" content="Новогодний Тайный Санта для волонтёров Брянского ГАУ. Заполни заявку с 14 по 25 декабря, получи подопечного и подари подарок 28 декабря.">
+<meta name="theme-color" content="#070b1c">
+<meta property="og:type" content="website">
+<meta property="og:title" content="Тайный Санта · Волонтёры Брянского ГАУ">
+<meta property="og:description" content="Один подарок. Один незнакомец. Одна новогодняя история. Заявки с 14 по 25 декабря.">
+<meta property="og:locale" content="ru_RU">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'%3E%3Ctext y='.9em' font-size='88'%3E%F0%9F%8E%81%3C/text%3E%3C/svg%3E">
+<link rel="preload" as="image" href="images/bg-1600.webp" type="image/webp"
+      imagesrcset="images/bg-800.webp 800w, images/bg-1600.webp 1539w" imagesizes="100vw">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=Unbounded:wght@500;600;700;800&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="assets/styles.css?v=9">
+</head>
+<body>
+
+<div class="bg" aria-hidden="true">
+  <div class="bg-aurora bg-aurora--1"></div>
+  <div class="bg-aurora bg-aurora--2"></div>
+  <div class="bg-aurora bg-aurora--3"></div>
+  <div class="bg-grid"></div>
+</div>
+<div class="snow" aria-hidden="true"><canvas id="snowCanvas"></canvas></div>
+
+<header class="nav" id="nav">
+  <a class="brand" href="#top">
+    <span class="brand-mark" aria-hidden="true">🎁</span>
+    <span class="brand-text">Тайный Санта<small>Брянский ГАУ</small></span>
+  </a>
+  <nav class="nav-links" aria-label="Основная навигация">
+    <a href="#how">Как это работает</a>
+    <a href="#rules">Правила</a>
+    <a href="#faq">Вопросы</a>
+  </nav>
+  <a class="btn btn--primary btn--sm nav-cta" href="#form">Заполнить заявку</a>
+</header>
+
+<main id="top">
+
+  <!-- ================= HERO ================= -->
+  <section class="hero">
+    <div class="hero-photo" aria-hidden="true">
+      <picture>
+        <source type="image/webp" srcset="images/bg-800.webp 800w, images/bg-1600.webp 1539w" sizes="100vw">
+        <img src="images/BGAUSNOW.png" alt="" width="1539" height="1022" fetchpriority="high" decoding="async">
+      </picture>
+    </div>
+
+    <div class="container hero-inner">
+      <span class="pill reveal"><span class="dot" aria-hidden="true"></span> Волонтёрский отряд · Брянский ГАУ</span>
+
+      <h1 class="hero-title reveal">Тайный <span class="grad">Санта</span></h1>
+
+      <p class="hero-lead reveal">
+        Один подарок. Один незнакомец. Одна новогодняя история.
+        Заполни заявку — и <b data-cfg="eventDate">28 декабря 2026</b> кто-то из волонтёров получит подарок именно от тебя.
+      </p>
+
+      <p class="countdown-label reveal" id="countdownLabel">До старта приёма заявок</p>
+
+      <div class="countdown reveal" id="countdown" aria-label="Отсчёт до приёма заявок">
+        <div class="cd-cell"><b data-unit="d">00</b><span>дней</span></div>
+        <div class="cd-cell"><b data-unit="h">00</b><span>часов</span></div>
+        <div class="cd-cell"><b data-unit="m">00</b><span>минут</span></div>
+        <div class="cd-cell"><b data-unit="s">00</b><span>секунд</span></div>
+      </div>
+
+      <div class="hero-actions reveal">
+        <a class="btn btn--primary" href="#form">Заполнить заявку <span aria-hidden="true">→</span></a>
+        <a class="btn btn--ghost" href="#how">Как это работает</a>
+      </div>
+
+      <ul class="hero-meta reveal">
+        <li><b data-cfg="budget">до 1000 ₽</b> бюджет подарка</li>
+        <li><b data-cfg="rangeText">14–25 декабря</b> приём заявок</li>
+        <li><b data-cfg="eventDate">28 декабря 2026</b> вручение</li>
+      </ul>
+    </div>
+  </section>
+
+  <!-- ================= КАК ЭТО РАБОТАЕТ ================= -->
+  <section class="section" id="how">
+    <div class="container">
+      <div class="section-head">
+        <span class="eyebrow">Всего четыре шага</span>
+        <h2>Как это работает</h2>
+        <p>Никаких чатов на 200 сообщений и табличек «кто кому». Всё делает алгоритм, тебе остаётся только выбрать подарок.</p>
+      </div>
+
+      <div class="steps">
+        <article class="step">
+          <span class="step-num">01</span>
+          <span class="step-ico" aria-hidden="true">📝</span>
+          <h3>Заполни заявку</h3>
+          <p>Фамилия и имя, пара слов о себе и о том, что обрадует. Две минуты — и ты в игре.</p>
+        </article>
+        <article class="step">
+          <span class="step-num">02</span>
+          <span class="step-ico" aria-hidden="true">🎲</span>
+          <h3>Дождись жеребьёвки</h3>
+          <p><span data-cfg="drawDate">26 декабря</span> алгоритм перемешает всех участников: никто не дарит себе и никто не остаётся без пары.</p>
+        </article>
+        <article class="step">
+          <span class="step-num">03</span>
+          <span class="step-ico" aria-hidden="true">✉️</span>
+          <h3>Получи подопечного</h3>
+          <p>Бот пришлёт имя, пожелания и контакт для связи. Та же информация всегда доступна по твоей личной ссылке.</p>
+        </article>
+        <article class="step">
+          <span class="step-num">04</span>
+          <span class="step-ico" aria-hidden="true">🎁</span>
+          <h3>Подари подарок</h3>
+          <p><span data-cfg="eventDate">28 декабря 2026</span> приноси подарок на вручение. Бюджет — <span data-cfg="budget">до 1000 ₽</span>, фантазия — без ограничений.</p>
+        </article>
+      </div>
+    </div>
+  </section>
+
+  <!-- ================= ПРАВИЛА ================= -->
+  <section class="section" id="rules">
+    <div class="container">
+      <div class="section-head">
+        <span class="eyebrow">Чтобы всем было приятно</span>
+        <h2>Правила игры</h2>
+      </div>
+
+      <div class="rules">
+        <article class="rule">
+          <div class="rule-top"><span>Бюджет</span><span aria-hidden="true">💰</span></div>
+          <b data-cfg="budget">до 1000 ₽</b>
+          <p>Верхняя граница — не вызов, а забота: подарки должны быть сопоставимы.</p>
+        </article>
+        <article class="rule">
+          <div class="rule-top"><span>Заявки</span><span aria-hidden="true">⏳</span></div>
+          <b data-cfg="rangeText">14–25 декабря</b>
+          <p>Форма открывается <span data-cfg="startShort">14 декабря</span> и закрывается сама
+             <span data-cfg="deadlineShort">25 декабря, 23:59</span> — список участников фиксируется.</p>
+        </article>
+        <article class="rule">
+          <div class="rule-top"><span>Вручение</span><span aria-hidden="true">🎄</span></div>
+          <b data-cfg="eventDate">28 декабря 2026</b>
+          <p>Общее вручение: <span data-cfg="eventPlace">актовый зал, корпус № 1</span>. Не сможешь прийти — предупреди организатора.</p>
+        </article>
+      </div>
+
+      <div class="callout">
+        <span class="callout-ico" aria-hidden="true">✨</span>
+        <div>
+          <h3>Три правила, которые лучше не нарушать</h3>
+          <ul>
+            <li>Не дарить подарок себе — алгоритм этого не допустит, но мало ли.</li>
+            <li>Не раскрывать свою пару до вручения: интрига — половина удовольствия.</li>
+            <li>Без политики, алкоголя и всего, что может обидеть. Сомневаешься — спроси организатора.</li>
+          </ul>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ================= ФОРМА ================= -->
+  <section class="section section--tight" id="form">
+    <div class="container">
+      <div class="section-head section-head--center">
+        <span class="eyebrow">Остался один шаг</span>
+        <h2>Заявка участника</h2>
+        <p>Все поля, кроме «чего точно не дарить», обязательны. Данные видит только организатор и твой Санта.</p>
+      </div>
+
+      <div class="form-card" id="formCard">
+        <form id="santaForm" class="form-grid" novalidate autocomplete="on" aria-describedby="formNote">
+          <div class="field field--full">
+            <label for="fullname">Фамилия и имя <span class="req" aria-hidden="true">*</span></label>
+            <input id="fullname" name="fullname" type="text" placeholder="Иванов Иван" maxlength="80"
+                   autocomplete="name" required aria-required="true">
+            <p class="hint">Так, как тебя знают в отряде — чтобы Санта не перепутал.</p>
+            <p class="error" role="alert" data-error-for="fullname"></p>
+          </div>
+
+          <div class="field field--full">
+            <label for="telegram">Telegram для связи <span class="req" aria-hidden="true">*</span></label>
+            <input id="telegram" name="telegram" type="text" placeholder="@ivan_petrov" maxlength="64"
+                   autocomplete="off" spellcheck="false" required aria-required="true">
+            <p class="hint">Твой ник. Можно ссылкой: t.me/ivan_petrov</p>
+            <p class="error" role="alert" data-error-for="telegram"></p>
+          </div>
+
+          <div class="field field--full">
+            <div class="field-top">
+              <label for="about">О себе <span class="req" aria-hidden="true">*</span></label>
+              <span class="counter" data-counter-for="about">0 / 300</span>
+            </div>
+            <textarea id="about" name="about" rows="3" maxlength="300" required aria-required="true"
+                      placeholder="Чем занимаешься, что любишь, о чём можно поговорить. Например: учусь на агронома, обожаю кофе и собак, коллекционирую значки."></textarea>
+            <p class="error" role="alert" data-error-for="about"></p>
+          </div>
+
+          <div class="field field--full">
+            <div class="field-top">
+              <label for="wish">Что бы ты хотел получить <span class="req" aria-hidden="true">*</span></label>
+              <span class="counter" data-counter-for="wish">0 / 300</span>
+            </div>
+            <textarea id="wish" name="wish" rows="3" maxlength="300" required aria-required="true"
+                      placeholder="Конкретные идеи помогают больше, чем «что-нибудь». Например: кружка, книга про космос, плед, гирлянда, настолка."></textarea>
+            <p class="hint">Перечисли 2–5 вариантов — Санте будет из чего выбрать.</p>
+            <p class="error" role="alert" data-error-for="wish"></p>
+          </div>
+
+          <div class="field field--full">
+            <div class="field-top">
+              <label for="noGift">Чего точно не дарить</label>
+              <span class="counter" data-counter-for="noGift">0 / 200</span>
+            </div>
+            <textarea id="noGift" name="noGift" rows="2" maxlength="200"
+                      placeholder="Аллергия, принципы, «у меня уже три таких». Необязательно, но полезно."></textarea>
+            <p class="error" role="alert" data-error-for="noGift"></p>
+          </div>
+
+          <label class="check" id="consentWrap">
+            <input id="consent" name="consent" type="checkbox" required aria-required="true">
+            <span class="check-box" aria-hidden="true"></span>
+            <span class="check-text">
+              Согласен на обработку персональных данных: ФИО, пожелания и Telegram попадут в закрытую таблицу организатора
+              и будут показаны только моему Санте. <a href="#privacy">Подробнее</a>
+            </span>
+          </label>
+          <p class="error" role="alert" data-error-for="consent" style="grid-column:1/-1;margin-top:-6px"></p>
+
+          <div class="hp" aria-hidden="true">
+            <label for="website">Не заполняйте это поле</label>
+            <input id="website" name="website" type="text" tabindex="-1" autocomplete="off">
+          </div>
+
+          <div class="form-foot field--full" style="grid-column:1/-1">
+            <button class="btn btn--primary btn--wide" type="submit" id="submitBtn">
+              <span class="spinner" aria-hidden="true"></span>
+              <span class="btn-label">Отправить заявку</span>
+            </button>
+            <p class="form-note" id="formNote">
+              Заявка уходит организатору сразу. Передумал до дедлайна — просто напиши ему, всё поправим.
+            </p>
+          </div>
+        </form>
+
+        <div class="success" id="success" hidden>
+          <div class="success-icon" aria-hidden="true">✓</div>
+          <h3 id="successTitle">Ты в игре!</h3>
+          <p>Заявка сохранена. Остался один шаг: привяжи Telegram, чтобы получить своего Санту сразу после жеребьёвки.</p>
+
+          <a class="btn btn--primary" id="botLink" href="#" target="_blank" rel="noopener">
+            Открыть бота и нажать Start
+          </a>
+
+          <div class="linkbox">
+            <div class="linkbox-label">
+              <span>Твоя личная ссылка</span>
+              <code id="myLink">—</code>
+            </div>
+            <button class="btn btn--ghost btn--sm" type="button" id="copyLink">Скопировать</button>
+          </div>
+
+          <p class="muted">
+            Сохрани ссылку в заметки: по ней ты в любой момент увидишь, кому даришь.
+            Никому её не пересылай — это твоя пара.
+          </p>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ================= FAQ ================= -->
+  <section class="section" id="faq">
+    <div class="container">
+      <div class="section-head">
+        <span class="eyebrow">Частые вопросы</span>
+        <h2>А если так…</h2>
+      </div>
+
+      <div class="faq">
+        <details>
+          <summary>Я не знаю, что подарить. Это нормально?</summary>
+          <div class="faq-body">
+            Абсолютно. В заявке каждый пишет 2–5 конкретных идей — этого хватает в 90% случаев.
+            Можно добавить что-то от себя: главное, чтобы подарок был в бюджете и не из списка «не дарить».
+          </div>
+        </details>
+        <details>
+          <summary>Можно участвовать, если я не в волонтёрском отряде?</summary>
+          <div class="faq-body">
+            Игра рассчитана на волонтёров Брянского ГАУ, но если очень хочется — напиши организатору
+            <a data-cfg="orgContact" href="https://vk.ru/valeria.korzunowa" target="_blank" rel="noopener">vk.ru/valeria.korzunowa</a>.
+            Решение за ним: важно, чтобы все участники были в одном чате и на одном вручении.
+          </div>
+        </details>
+        <details>
+          <summary>Я передумал участвовать. Что делать?</summary>
+          <div class="faq-body">
+            До дедлайна — просто напиши организатору, тебя уберут из списка без вопросов.
+            После жеребьёвки убрать сложнее: придётся переназначать пару, чтобы никто не остался без подарка.
+          </div>
+        </details>
+        <details>
+          <summary>Почему нужен именно Telegram?</summary>
+          <div class="faq-body">
+            Через бота пара приходит мгновенно и приватно — только тебе. Бот не может написать первым,
+            поэтому после заявки нужно один раз нажать у него <b>Start</b>. Заодно это защищает от чужих глаз:
+            пары не видит никто, кроме участника и организатора.
+          </div>
+        </details>
+        <details>
+          <summary>Кто увидит мои данные и пожелания?</summary>
+          <div class="faq-body">
+            Только организатор и тот, кто тебе дарит. Публично ничего не публикуется,
+            таблица закрыта, а личная ссылка открывается по случайному токену, который знаешь только ты.
+          </div>
+        </details>
+        <details>
+          <summary>Я не смогу прийти на вручение.</summary>
+          <div class="faq-body">
+            Предупреди организатора заранее — он подскажет, как передать подарок.
+            Важно, чтобы твой подопечный его получил: иначе цепочка обрывается.
+          </div>
+        </details>
+      </div>
+    </div>
+  </section>
+
+</main>
+
+<footer class="footer" id="privacy">
+  <div class="container">
+    <div class="footer-grid">
+      <div>
+        <h4>Тайный Санта · Брянский ГАУ</h4>
+        <p>
+          Новогодняя игра волонтёрского отряда. Подарки — <span data-cfg="eventDate">28 декабря 2026</span>,
+          заявки — <span data-cfg="rangeText">14–25 декабря</span>. Вопросы и идеи:
+          <a data-cfg="orgContact" href="https://vk.ru/valeria.korzunowa" target="_blank" rel="noopener">vk.ru/valeria.korzunowa</a>.
+        </p>
+        <p style="margin-top:8px">
+          Техническая поддержка:
+          <a data-cfg="supportContact" href="https://vk.ru/wengardium" target="_blank" rel="noopener">vk.ru/wengardium</a>.
+        </p>
+      </div>
+      <div>
+        <h4>Персональные данные</h4>
+        <p>
+          ФИО, пожелания и Telegram хранятся в закрытой таблице организатора не дольше,
+          чем нужно для проведения игры, и удаляются после вручения. Публично не показываются.
+          Отозвать согласие можно в любой момент — напиши организатору.
+        </p>
+      </div>
+    </div>
+    <div class="footer-bottom">
+      <span>© 2026 Волонтёры Брянского ГАУ · Сделано с любовью к Новому году</span>
+      <span id="modeBadge">Демо-режим: заявки не отправляются</span>
+    </div>
+  </div>
+</footer>
+
+<div class="toast" id="toast" role="status" aria-live="polite"></div>
+
+<noscript>
+  <div style="position:fixed;inset:0;z-index:100;display:grid;place-items:center;background:#070b1c;padding:24px;text-align:center">
+    <p style="max-width:420px;color:#f3f6ff;font:16px/1.6 Inter,system-ui,sans-serif">
+      Для отправки заявки нужен JavaScript. Включи его в настройках браузера и обнови страницу.
+    </p>
+  </div>
+</noscript>
+
+<script src="assets/config.js?v=9"></script>
+<script src="assets/snow.js?v=9"></script>
+<script src="assets/app.js?v=9"></script>
+</body>
+</html>
