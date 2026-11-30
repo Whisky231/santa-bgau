@@ -10,7 +10,7 @@
     START: '2026-12-14T00:00:00+03:00',
     DEADLINE: '2026-12-25T23:59:59+03:00',
     EVENT_DATE: '28 декабря 2026',
-    EVENT_PLACE: 'актовый зал, корпус № 1',
+    EVENT_PLACE: 'организатор вам напишет',
     BUDGET: 'до 1000 ₽',
     ORG_CONTACT: 'vk.ru/valeria.korzunowa',
     SUPPORT_CONTACT: 'vk.ru/wengardium',
