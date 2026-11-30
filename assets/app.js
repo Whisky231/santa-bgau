@@ -186,10 +186,13 @@
     var label = $('#countdownLabel');
     var mode = notStarted ? 'soon' : 'open';
 
+    /* сервер не отдал дат — оставляем то, что показали при инициализации */
+    if (!startAt || !deadline) return;
+
     if (isClosed) {
       root.innerHTML = CLOSED_MARKUP;
       if (label) label.textContent = 'Заявки закрыты ' + fmtDate(CFG.DEADLINE);
-      lockForm('closed');
+      lockForm('closed', true);
       return;
     }
 
@@ -199,8 +202,8 @@
         : 'До конца приёма заявок · ' + fmtDate(CFG.DEADLINE);
     }
 
-    if (mode === 'soon') lockForm('soon');
-    else unlockForm();
+    if (mode === 'soon') lockForm('soon', true);
+    else unlockForm(true);
 
     var cells = {
       d: $('[data-unit="d"]', root),
@@ -240,9 +243,10 @@
     countdownTimer = setInterval(tick, 1000);
   }
 
-  function unlockForm() {
+  function unlockForm(forced) {
     var form = $('#santaForm');
     if (!form) return;
+    if (!forced && isClosed) return;
     $$('input, textarea, button', form).forEach(function (el) {
       el.disabled = false;
     });
@@ -254,7 +258,7 @@
     document.documentElement.classList.remove('is-closed');
   }
 
-  function lockForm(reason) {
+  function lockForm(reason, silent) {
     var form = $('#santaForm');
     if (!form) return;
     $$('input, textarea, button', form).forEach(function (el) {
@@ -269,11 +273,13 @@
       note.classList.remove('is-error');
     }
 
-    var badge = $('#modeBadge');
-    if (badge) {
-      badge.textContent = reason === 'soon'
-        ? 'Приём заявок с ' + fmtDate(CFG.START)
-        : 'Приём заявок закрыт';
+    if (!silent) {
+      var badge = $('#modeBadge');
+      if (badge) {
+        badge.textContent = reason === 'soon'
+          ? 'Приём заявок с ' + fmtDate(CFG.START)
+          : 'Приём заявок закрыт';
+      }
     }
 
     document.documentElement.classList.add('is-closed');
@@ -704,8 +710,15 @@
     var form = $('#santaForm');
     if (form) form.addEventListener('submit', onSubmit);
 
-    /* подтягиваем даты и бюджет из свойств скрипта */
-    loadServerConfig().then(applyServerConfig);
+    /* подтягиваем даты и бюджет из свойств скрипта; ждём ответ, чтобы не мигало «ждём старта» */
+    loadServerConfig()
+      .then(applyServerConfig)
+      .then(function () {
+        if (window.__santaReady !== true) {
+          window.__santaReady = true;
+          document.documentElement.setAttribute('data-ready', '1');
+        }
+      });
   }
 
   if (document.readyState === 'loading') {

@@ -414,6 +414,17 @@ ul, ol { padding: 0; list-style: none; }
 }
 .hero-lead b { color: #f0f4ff; font-weight: 600; }
 
+.hero-tagline {
+  margin: 16px 0 0;
+  font-family: var(--font-head);
+  font-size: clamp(11.5px, 1.3vw, 14px);
+  font-weight: 500;
+  letter-spacing: 0.24em;
+  text-transform: uppercase;
+  color: var(--gold-3);
+  text-shadow: 0 2px 20px rgba(4, 7, 18, 0.75);
+}
+
 .countdown-label {
   margin: 32px 0 0;
   font-size: 11px;
@@ -668,6 +679,89 @@ ul, ol { padding: 0; list-style: none; }
   left: 0;
   color: var(--gold);
   opacity: 0.8;
+}
+
+/* ---------- 11.1 Ответственность ---------- */
+.care {
+  position: relative;
+  padding: 34px;
+  border-radius: var(--radius);
+  border: 1px solid rgba(255, 212, 121, 0.24);
+  background:
+    radial-gradient(620px 240px at 12% 0%, rgba(255, 212, 121, 0.16), transparent 72%),
+    linear-gradient(180deg, rgba(255, 255, 255, 0.055), rgba(255, 255, 255, 0.015)),
+    rgba(8, 13, 31, 0.72);
+  box-shadow: var(--shadow-lg);
+  overflow: hidden;
+}
+.care::before {
+  content: "";
+  position: absolute;
+  top: 0;
+  left: 8%;
+  right: 8%;
+  height: 1px;
+  background: linear-gradient(90deg, transparent, rgba(255, 212, 121, 0.7), transparent);
+}
+.care-head {
+  display: flex;
+  align-items: center;
+  gap: 18px;
+}
+.care-ico {
+  font-size: 42px;
+  line-height: 1;
+  filter: drop-shadow(0 10px 22px rgba(255, 181, 71, 0.35));
+}
+.care-head .eyebrow { margin-bottom: 8px; }
+.care h2 {
+  font-family: var(--font-head);
+  font-weight: 700;
+  font-size: clamp(22px, 3vw, 30px);
+  line-height: 1.15;
+  letter-spacing: -0.02em;
+}
+.care-body { margin-top: 20px; }
+.care-body p {
+  max-width: 76ch;
+  font-size: 15px;
+  line-height: 1.72;
+  color: #c7cfe9;
+}
+.care-body p + p { margin-top: 10px; }
+.care-list {
+  display: grid;
+  gap: 10px;
+  margin-top: 20px;
+}
+.care-list li {
+  position: relative;
+  padding-left: 26px;
+  font-size: 14px;
+  line-height: 1.6;
+  color: #ccd4ea;
+}
+.care-list li::before {
+  content: "✓";
+  position: absolute;
+  left: 2px;
+  top: 0;
+  font-weight: 700;
+  color: var(--gold);
+}
+.care-list b { color: #eef2ff; }
+
+/* Напоминание на экране успеха */
+.success-pledge {
+  max-width: 520px;
+  margin-top: 18px;
+  padding: 14px 18px;
+  border-radius: 14px;
+  border: 1px solid rgba(255, 212, 121, 0.28);
+  background: rgba(255, 212, 121, 0.08);
+  font-size: 13px;
+  line-height: 1.55;
+  color: #ffe6b8;
 }
 
 /* ---------- 12. Форма ---------- */
@@ -1225,6 +1319,10 @@ ul, ol { padding: 0; list-style: none; }
   .cd-cell b { font-size: 22px; }
   .section { padding: 46px 0; }
   .form-card { padding: 22px 18px; border-radius: 22px; }
+  .care { padding: 22px 18px; border-radius: 20px; }
+  .care-head { gap: 12px; }
+  .care-ico { font-size: 32px; }
+  .care-body p { font-size: 14px; }
   .form-grid { grid-template-columns: 1fr; gap: 16px; }
   .success-icon { width: 64px; height: 64px; font-size: 26px; }
   .linkbox { flex-direction: column; align-items: stretch; gap: 10px; }
