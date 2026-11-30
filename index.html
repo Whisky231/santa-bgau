@@ -3,20 +3,20 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<title>Тайный Санта · Волонтёры Брянского ГАУ</title>
-<meta name="description" content="Новогодний Тайный Санта для волонтёров Брянского ГАУ. Заполни заявку с 14 по 25 декабря, получи подопечного и подари подарок 28 декабря.">
+<title>«АгроЧудо» · Тайный Санта волонтёров Брянского ГАУ</title>
+<meta name="description" content="«АгроЧудо» — новогодний Тайный Санта волонтёров Брянского ГАУ. Заявки с 1 по 10 декабря, обмен подарками 17 декабря. Дарим тепло друг другу.">
 <meta name="theme-color" content="#070b1c">
 <meta property="og:type" content="website">
-<meta property="og:title" content="Тайный Санта · Волонтёры Брянского ГАУ">
-<meta property="og:description" content="Один подарок. Один незнакомец. Одна новогодняя история. Заявки с 14 по 25 декабря.">
+<meta property="og:title" content="«АгроЧудо»: дарим тепло друг другу">
+<meta property="og:description" content="Новогодний Тайный Санта волонтёров Брянского ГАУ. Заявки с 1 по 10 декабря, обмен подарками 17 декабря.">
 <meta property="og:locale" content="ru_RU">
 <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'%3E%3Ctext y='.9em' font-size='88'%3E%F0%9F%8E%81%3C/text%3E%3C/svg%3E">
 <link rel="preload" as="image" href="images/bg-1600.webp" type="image/webp"
-      imagesrcset="images/bg-800.webp 800w, images/bg-1600.webp 1539w" imagesizes="100vw">
+      imagesrcset="images/bg-800.webp 800w, images/bg-1600.webp 1538w" imagesizes="100vw">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=Unbounded:wght@500;600;700;800&display=swap" rel="stylesheet">
-<link rel="stylesheet" href="assets/styles.css?v=9">
+<link rel="stylesheet" href="assets/styles.css?v=10">
 </head>
 <body>
 
@@ -30,12 +30,13 @@
 
 <header class="nav" id="nav">
   <a class="brand" href="#top">
-    <span class="brand-mark" aria-hidden="true">🎁</span>
-    <span class="brand-text">Тайный Санта<small>Брянский ГАУ</small></span>
+    <span class="brand-mark" aria-hidden="true">🌾</span>
+    <span class="brand-text">АгроЧудо<small>Тайный Санта · БГАУ</small></span>
   </a>
   <nav class="nav-links" aria-label="Основная навигация">
     <a href="#how">Как это работает</a>
     <a href="#rules">Правила</a>
+    <a href="#care">Ответственность</a>
     <a href="#faq">Вопросы</a>
   </nav>
   <a class="btn btn--primary btn--sm nav-cta" href="#form">Заполнить заявку</a>
@@ -47,19 +48,21 @@
   <section class="hero">
     <div class="hero-photo" aria-hidden="true">
       <picture>
-        <source type="image/webp" srcset="images/bg-800.webp 800w, images/bg-1600.webp 1539w" sizes="100vw">
-        <img src="images/BGAUSNOW.png" alt="" width="1539" height="1022" fetchpriority="high" decoding="async">
+        <source type="image/webp" srcset="images/bg-800.webp 800w, images/bg-1600.webp 1538w" sizes="100vw">
+        <img src="images/BGAUSNOW.png" alt="" width="1538" height="1022" fetchpriority="high" decoding="async">
       </picture>
     </div>
 
     <div class="container hero-inner">
       <span class="pill reveal"><span class="dot" aria-hidden="true"></span> Волонтёрский отряд · Брянский ГАУ</span>
 
-      <h1 class="hero-title reveal">Тайный <span class="grad">Санта</span></h1>
+      <h1 class="hero-title reveal">«Агро<span class="grad">Чудо</span>»</h1>
+
+      <p class="hero-tagline reveal">дарим тепло друг другу</p>
 
       <p class="hero-lead reveal">
-        Один подарок. Один незнакомец. Одна новогодняя история.
-        Заполни заявку — и <b data-cfg="eventDate">28 декабря 2026</b> кто-то из волонтёров получит подарок именно от тебя.
+        Тайный Санта волонтёров Брянского ГАУ. Один подарок. Один незнакомец. Одна новогодняя история:
+        заполни заявку — и <b data-cfg="eventDate">17 декабря 2026</b> кто-то получит подарок именно от тебя.
       </p>
 
       <p class="countdown-label reveal" id="countdownLabel">До старта приёма заявок</p>
@@ -157,6 +160,40 @@
             <li>Не дарить подарок себе — алгоритм этого не допустит, но мало ли.</li>
             <li>Не раскрывать свою пару до вручения: интрига — половина удовольствия.</li>
             <li>Без политики, алкоголя и всего, что может обидеть. Сомневаешься — спроси организатора.</li>
+          </ul>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ================= ОТВЕТСТВЕННОСТЬ ================= -->
+  <section class="section section--tight" id="care">
+    <div class="container">
+      <div class="care">
+        <div class="care-head">
+          <span class="care-ico" aria-hidden="true">🎁</span>
+          <div>
+            <span class="eyebrow">Это важнее, чем кажется</span>
+            <h2>Подарок — это обещание</h2>
+          </div>
+        </div>
+
+        <div class="care-body">
+          <p>
+            Новый год — радостный праздник, и каждый, кто заполняет заявку, очень ждёт свой подарок.
+            За анкетой стоит живой человек: он написал о себе, придумал пожелания и уже представляет,
+            как распакует подарок <span data-cfg="eventDate">17 декабря 2026</span>.
+          </p>
+          <p>
+            Поэтому отнесись к участию ответственно: выбери подарок так, будто даришь его другу,
+            и обязательно передай его — в срок и таким, каким обещал. Один пропущенный подарок —
+            и праздник у кого-то не состоится.
+          </p>
+
+          <ul class="care-list">
+            <li><b>Выбери от души.</b> В рамках бюджета, но так, чтобы обрадовался именно этот человек.</li>
+            <li><b>Передай вовремя.</b> <span data-cfg="eventDate">17 декабря 2026</span> — общий обмен. Не можешь прийти — договорись с организатором заранее.</li>
+            <li><b>Не пропадай.</b> Заболел, уехал, не успеваешь — напиши организатору. Тихо исчезнуть хуже, чем честно предупредить: мы успеем найти замену.</li>
           </ul>
         </div>
       </div>
@@ -268,6 +305,11 @@
             Сохрани ссылку в заметки: по ней ты в любой момент увидишь, кому даришь.
             Никому её не пересылай — это твоя пара.
           </p>
+
+          <p class="success-pledge">
+            И главное: подарок — это обещание. Твой подопечный уже ждёт —
+            не оставь его без праздника 🎁
+          </p>
         </div>
       </div>
     </div>
@@ -336,10 +378,11 @@
   <div class="container">
     <div class="footer-grid">
       <div>
-        <h4>Тайный Санта · Брянский ГАУ</h4>
+        <h4>«АгроЧудо» · Брянский ГАУ</h4>
         <p>
-          Новогодняя игра волонтёрского отряда. Подарки — <span data-cfg="eventDate">28 декабря 2026</span>,
-          заявки — <span data-cfg="rangeText">14–25 декабря</span>. Вопросы и идеи:
+          Новогодняя акция волонтёрского отряда «АгроЧудо»: дарим тепло друг другу.
+          Подарки — <span data-cfg="eventDate">17 декабря 2026</span>,
+          заявки — <span data-cfg="rangeText">1–10 декабря</span>. Вопросы и идеи:
           <a data-cfg="orgContact" href="https://vk.ru/valeria.korzunowa" target="_blank" rel="noopener">vk.ru/valeria.korzunowa</a>.
         </p>
         <p style="margin-top:8px">
@@ -373,8 +416,8 @@
   </div>
 </noscript>
 
-<script src="assets/config.js?v=9"></script>
-<script src="assets/snow.js?v=9"></script>
-<script src="assets/app.js?v=9"></script>
+<script src="assets/config.js?v=10"></script>
+<script src="assets/snow.js?v=10"></script>
+<script src="assets/app.js?v=10"></script>
 </body>
 </html>
