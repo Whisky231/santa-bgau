@@ -20,6 +20,7 @@
 var SHEET_APPS = 'Заявки';
 var SHEET_PAIRS = 'Пары';
 var SHEET_LOG = 'Лог';
+var SHEET_REVIEWS = 'Отзывы';
 
 var APPS_HEADERS = [
   'ID', 'Токен', 'Дата', 'ФИО', 'Telegram', 'Chat ID',
@@ -31,6 +32,16 @@ var PAIRS_HEADERS = [
   'Токен получателя', 'Получатель', 'Отправлено', 'Когда отправлено'
 ];
 
+var REVIEWS_HEADERS = [
+  'ID', 'Дата', 'Имя', 'Оценка', 'Подарок', 'Текст отзыва', 'Фото', 'Статус'
+];
+
+/* Статусы отзыва: «скрыт» — отзыв не показывается на сайте (модерация в таблице). */
+var REVIEW_STATUS_OK = 'опубликован';
+var REVIEW_STATUS_HIDE = 'скрыт';
+var REVIEW_MAX_PHOTOS = 4;
+var REVIEW_MAX_PHOTO_BYTES = 3 * 1024 * 1024;
+
 /* Индексы колонок (0-based) — чтобы не путаться в буквах */
 var A = {
   ID: 0, TOKEN: 1, DATE: 2, NAME: 3, TG: 4, CHAT: 5,
@@ -39,6 +50,9 @@ var A = {
 var P = {
   ID: 0, SANTA_TOKEN: 1, SANTA_NAME: 2, SANTA_TG: 3, RECEIVER_TOKEN: 4,
   RECEIVER_NAME: 5, SENT: 6, SENT_AT: 7
+};
+var R = {
+  ID: 0, DATE: 1, NAME: 2, RATING: 3, GIFT: 4, TEXT: 5, PHOTOS: 6, STATUS: 7
 };
 
 var STATUS_OK = 'новая';
@@ -54,6 +68,7 @@ var DEFAULTS = {
   EVENT_PLACE: 'актовый зал, корпус № 1',
   ORG_CONTACT: '@volunteer_bgau',
   MIN_PARTICIPANTS: '3',
+  REVIEWS_FOLDER: 'АгроЧудо · Фото отзывов',
   ADMIN_TOKEN: ''
 };
 
@@ -70,6 +85,7 @@ function onOpen() {
       .addItem('3. Разослать пары в Telegram', 'menuSend')
       .addSeparator()
       .addItem('Ссылка на админку', 'menuAdminLink')
+      .addItem('Папка с фото отзывов', 'menuReviewsFolder')
       .addItem('Сохранить токен бота', 'setBotToken')
       .addItem('Подключить бота (setWebhook)', 'setWebhook')
       .addItem('Статус бота (webhookInfo)', 'webhookInfo')
@@ -118,6 +134,15 @@ function menuAdminLink() {
   SpreadsheetApp.getUi().alert(text);
 }
 
+function menuReviewsFolder() {
+  try {
+    var folder = reviewsFolder_();
+    SpreadsheetApp.getUi().alert('Папка с фото отзывов:\n' + folder.getUrl());
+  } catch (e) {
+    SpreadsheetApp.getUi().alert('Ошибка: ' + message_(e));
+  }
+}
+
 /* ==================== ПЕРВИЧНАЯ НАСТРОЙКА ==================== */
 
 function setup() {
@@ -131,6 +156,19 @@ function setup() {
   var apps = ensureSheet_(ss, SHEET_APPS, APPS_HEADERS);
   ensureSheet_(ss, SHEET_PAIRS, PAIRS_HEADERS);
   ensureSheet_(ss, SHEET_LOG, ['Когда', 'Тип', 'Сообщение']);
+  var reviews = ensureSheet_(ss, SHEET_REVIEWS, REVIEWS_HEADERS);
+  reviews.setColumnWidth(R.DATE + 1, 140);
+  reviews.setColumnWidth(R.GIFT + 1, 180);
+  reviews.setColumnWidth(R.TEXT + 1, 420);
+  reviews.setColumnWidth(R.PHOTOS + 1, 360);
+  reviews.getRange(2, R.DATE + 1, Math.max(reviews.getMaxRows() - 1, 1), 1)
+    .setNumberFormat('dd.MM.yyyy HH:mm');
+  var reviewStatus = reviews.getRange(2, R.STATUS + 1, Math.max(reviews.getMaxRows() - 1, 1), 1);
+  var reviewRule = SpreadsheetApp.newDataValidation()
+    .requireValueInList([REVIEW_STATUS_OK, REVIEW_STATUS_HIDE], true)
+    .setAllowInvalid(false)
+    .build();
+  reviewStatus.setDataValidation(reviewRule);
 
   apps.setColumnWidth(A.TOKEN + 1, 130);
   apps.setColumnWidth(A.TG + 1, 130);
@@ -158,6 +196,14 @@ function setup() {
     props.setProperty('ADMIN_TOKEN', Utilities.getUuid().replace(/-/g, '').slice(0, 24));
   }
 
+  /* Папка для фото отзывов: создаётся сразу, чтобы Google запросил доступ к Диску */
+  var reviewsFolderUrl = '';
+  try {
+    reviewsFolderUrl = reviewsFolder_().getUrl();
+  } catch (e) {
+    log_('SETUP', 'Папка отзывов: ' + message_(e));
+  }
+
   var url = '';
   try {
     url = ScriptApp.getService().getUrl() || '';
@@ -167,7 +213,8 @@ function setup() {
     'Готово ✅',
     '',
     'Таблица: ' + ss.getName(),
-    'Листы «Заявки», «Пары» и «Лог» созданы.',
+    'Листы «Заявки», «Пары», «Лог» и «Отзывы» созданы.',
+    'Папка фото отзывов: ' + (reviewsFolderUrl || 'создастся при первом фото'),
     'Ключ админки: ' + props.getProperty('ADMIN_TOKEN'),
     '',
     'Дальше:',
@@ -199,7 +246,7 @@ function diagnose() {
 
   lines.push('Привязан к таблице: ' + (ss ? 'да — ' + ss.getName() : 'НЕТ (открой скрипт через Расширения → Apps Script)'));
   if (ss) {
-    [SHEET_APPS, SHEET_PAIRS, SHEET_LOG].forEach(function (name) {
+    [SHEET_APPS, SHEET_PAIRS, SHEET_LOG, SHEET_REVIEWS].forEach(function (name) {
       var sh = ss.getSheetByName(name);
       lines.push('Лист «' + name + '»: ' + (sh ? 'есть, строк ' + sh.getLastRow() : 'НЕТ'));
     });
@@ -269,7 +316,9 @@ function doGet(e) {
     if (action === 'pair') result = getPair_(p.token || p.t);
     else if (action === 'status') result = getStatus_();
     else if (action === 'config') result = publicConfig_();
-    else result = { ok: true, service: 'secret-santa-bgau', actions: ['pair', 'status', 'config', 'admin'] };
+    else if (action === 'reviews') result = listReviews_();
+    else if (action === 'photo') result = getReviewPhoto_(p.id);
+    else result = { ok: true, service: 'secret-santa-bgau', actions: ['pair', 'status', 'config', 'reviews', 'photo', 'admin'] };
   } catch (err) {
     log_('GET', message_(err));
     result = { ok: false, error: message_(err) };
@@ -318,6 +367,9 @@ function doPost(e) {
     if (action === 'submit') return json_(submitApplication_(body));
     if (action === 'pair') return json_(getPair_(body.token));
     if (action === 'status') return json_(getStatus_());
+    if (action === 'reviews') return json_(listReviews_());
+    if (action === 'addreview') return json_(addReview_(body));
+    if (action === 'photo') return json_(getReviewPhoto_(body.id));
     return json_({ ok: false, error: 'Неизвестное действие' });
   } catch (err) {
     log_('POST:' + action, message_(err));
@@ -1289,6 +1341,207 @@ function publicConfig_() {
   };
 }
 
+/* ==================== ОТЗЫВЫ И ФОТО ==================== */
+
+/**
+ * Публичная стена отзывов. Скрытые (Статус = «скрыт») не отдаются.
+ * Фото лежат на Google Диске, в ответе — ссылки на превью.
+ */
+function listReviews_() {
+  var sh = sheet_(SHEET_REVIEWS);
+  if (sh.getLastRow() < 2) return { ok: true, reviews: [], total: 0 };
+
+  var values = sh.getRange(2, 1, sh.getLastRow() - 1, REVIEWS_HEADERS.length).getValues();
+  var out = [];
+
+  for (var i = 0; i < values.length; i++) {
+    var row = values[i];
+    if (!row[R.ID] && !row[R.TEXT]) continue;
+    if (String(row[R.STATUS] || '').trim().toLowerCase() === REVIEW_STATUS_HIDE) continue;
+
+    var text = String(row[R.TEXT] || '').trim();
+    if (!text && !row[R.PHOTOS]) continue;
+
+    var photos = String(row[R.PHOTOS] || '')
+      .split(/[\n,]+/)
+      .map(function (s) { return String(s || '').trim(); })
+      .filter(function (s) { return /^https?:\/\//i.test(s); });
+
+    var rating = Math.round(num_(row[R.RATING], 5));
+    if (rating < 1) rating = 1;
+    if (rating > 5) rating = 5;
+
+    out.push({
+      id: String(row[R.ID] || ('r' + i)),
+      date: reviewTs_(row[R.DATE]),
+      name: String(row[R.NAME] || 'Участник').trim(),
+      rating: rating,
+      gift: String(row[R.GIFT] || '').trim(),
+      text: text,
+      photos: photos
+    });
+  }
+
+  out.sort(function (a, b) { return b.date - a.date; });
+  if (out.length > 400) out = out.slice(0, 400);
+  return { ok: true, reviews: out, total: out.length };
+}
+
+function reviewTs_(v) {
+  if (v instanceof Date) return v.getTime();
+  var ts = Date.parse(String(v || ''));
+  return isNaN(ts) ? 0 : ts;
+}
+
+/**
+ * Принимает отзыв: имя, оценка 1–5, подарок (необязательно), текст,
+ * до 4 фото в base64 (data:image/...). Фото сохраняются в папку на Диске.
+ */
+function addReview_(d) {
+  /* ловушка для ботов: поле скрыто от людей */
+  if (txt_(d.website, 50)) return { ok: true, dropped: true };
+
+  var name = txt_(d.name, 40);
+  var text = txt_(d.text, 700);
+  var gift = txt_(d.gift, 60);
+  var rating = Math.round(num_(d.rating, 5));
+  if (rating < 1) rating = 1;
+  if (rating > 5) rating = 5;
+
+  if (name.length < 2) return { ok: false, error: 'Подпиши отзыв именем — хотя бы 2 символа.' };
+  if (name.replace(/[^A-Za-zА-Яа-яЁё]/g, '').length < 2) {
+    return { ok: false, error: 'В имени нужны хотя бы две буквы.' };
+  }
+  if (!text || text.length < 10) return { ok: false, error: 'Расскажи чуть подробнее — минимум 10 символов.' };
+  if (d.consent !== true && d.consent !== 'true' && d.consent !== 'on') {
+    return { ok: false, error: 'Нужно согласие на публикацию отзыва на сайте.' };
+  }
+
+  var incoming = [];
+  if (Object.prototype.toString.call(d.photos) === '[object Array]') {
+    incoming = d.photos.slice(0, REVIEW_MAX_PHOTOS);
+  }
+
+  var decoded = [];
+  for (var i = 0; i < incoming.length; i++) {
+    var raw = typeof incoming[i] === 'string' ? incoming[i] : (incoming[i] && incoming[i].data) || '';
+    var m = String(raw).match(/^data:(image\/(?:jpeg|jpg|png|webp));base64,([A-Za-z0-9+/=\s]+)$/i);
+    if (!m) continue;
+    var mime = m[1].toLowerCase().replace('image/jpg', 'image/jpeg');
+    var b64 = m[2].replace(/\s+/g, '');
+    var bytes = Math.floor(b64.length * 3 / 4);
+    if (bytes > REVIEW_MAX_PHOTO_BYTES) {
+      return { ok: false, error: 'Одно из фото слишком большое (больше 3 МБ).' };
+    }
+    decoded.push({ mime: mime, b64: b64 });
+  }
+
+  /* сначала сохраняем фото, потом пишем строку в таблицу */
+  var urls = [];
+  if (decoded.length) {
+    var folder = reviewsFolder_();
+    for (var j = 0; j < decoded.length; j++) {
+      try {
+        urls.push(uploadReviewPhoto_(folder, decoded[j], j));
+      } catch (err) {
+        log_('REVIEW_PHOTO', message_(err));
+      }
+    }
+  }
+
+  var lock = LockService.getScriptLock();
+  if (!lock.tryLock(25000)) return { ok: false, error: 'Сейчас много отзывов — попробуй ещё раз через минуту.' };
+  try {
+    var row = [];
+    row[R.ID] = Utilities.getUuid();
+    row[R.DATE] = new Date();
+    row[R.NAME] = name;
+    row[R.RATING] = rating;
+    row[R.GIFT] = gift;
+    row[R.TEXT] = text;
+    row[R.PHOTOS] = urls.join('\n');
+    row[R.STATUS] = REVIEW_STATUS_OK;
+
+    sheet_(SHEET_REVIEWS).appendRow(row);
+    log_('REVIEW', name + ' · ' + rating + '★ · фото: ' + urls.length);
+
+    var out = {
+      id: row[R.ID],
+      date: row[R.DATE].getTime(),
+      name: name,
+      rating: rating,
+      gift: gift,
+      text: text,
+      photos: urls
+    };
+    return { ok: true, review: out };
+  } finally {
+    lock.releaseLock();
+  }
+}
+
+function reviewsFolder_() {
+  var props = PropertiesService.getScriptProperties();
+  var id = props.getProperty('REVIEWS_FOLDER_ID');
+  if (id) {
+    try { return DriveApp.getFolderById(id); } catch (e) { /* папку удалили — создадим заново */ }
+  }
+  var name = getProp_('REVIEWS_FOLDER') || 'АгроЧудо · Фото отзывов';
+  var it = DriveApp.getFoldersByName(name);
+  var folder = it.hasNext() ? it.next() : DriveApp.createFolder(name);
+  try {
+    folder.setSharing(DriveApp.Access.ANYONE_WITH_LINK, DriveApp.Permission.VIEW);
+  } catch (err) {
+    log_('REVIEW_FOLDER', message_(err));
+  }
+  props.setProperty('REVIEWS_FOLDER_ID', folder.getId());
+  return folder;
+}
+
+function uploadReviewPhoto_(folder, photo, index) {
+  var ext = photo.mime === 'image/png' ? 'png' : (photo.mime === 'image/webp' ? 'webp' : 'jpg');
+  var stamp = Utilities.formatDate(new Date(), 'GMT', 'yyyyMMdd-HHmmss');
+  var fileName = 'review-' + stamp + '-' + (index + 1) + '-' + Math.floor(Math.random() * 1e6) + '.' + ext;
+  var blob = Utilities.newBlob(Utilities.base64Decode(photo.b64), photo.mime, fileName);
+  var file = folder.createFile(blob);
+  try {
+    file.setSharing(DriveApp.Access.ANYONE_WITH_LINK, DriveApp.Permission.VIEW);
+  } catch (err) {
+    log_('REVIEW_SHARE', message_(err));
+  }
+  return 'https://drive.google.com/thumbnail?id=' + file.getId() + '&sz=w1600';
+}
+
+/**
+ * Резервный канал для фото: отдаёт картинку в base64 через сам Apps Script.
+ * Нужен, если Google Диск недоступен напрямую (например, замедлен или заблокирован).
+ * Отдаём только файлы из папки отзывов.
+ */
+function getReviewPhoto_(fileId) {
+  var id = String(fileId || '').trim();
+  if (!/^[A-Za-z0-9_-]{10,}$/.test(id)) return { ok: false, error: 'Некорректный id фото' };
+
+  var folderId = PropertiesService.getScriptProperties().getProperty('REVIEWS_FOLDER_ID');
+  if (!folderId) return { ok: false, error: 'Папка отзывов ещё не создана' };
+
+  var file;
+  try { file = DriveApp.getFileById(id); } catch (e) { return { ok: false, error: 'Фото не найдено' }; }
+
+  var allowed = false;
+  var parents = file.getParents();
+  while (parents.hasNext()) {
+    if (parents.next().getId() === folderId) { allowed = true; break; }
+  }
+  if (!allowed) return { ok: false, error: 'Фото не найдено' };
+
+  var blob = file.getBlob();
+  return {
+    ok: true,
+    mime: blob.getContentType() || 'image/jpeg',
+    base64: Utilities.base64Encode(blob.getBytes())
+  };
+}
+
 /* ==================== СЛУЖЕБНОЕ ==================== */
 
 function getProp_(key) {
@@ -1303,7 +1556,9 @@ function sheet_(name) {
   var sh = ss.getSheetByName(name);
   if (!sh) {
     sh = ss.insertSheet(name);
-    var headers = name === SHEET_APPS ? APPS_HEADERS : (name === SHEET_PAIRS ? PAIRS_HEADERS : ['Когда', 'Тип', 'Сообщение']);
+    var headers = name === SHEET_APPS ? APPS_HEADERS
+      : (name === SHEET_PAIRS ? PAIRS_HEADERS
+      : (name === SHEET_REVIEWS ? REVIEWS_HEADERS : ['Когда', 'Тип', 'Сообщение']));
     sh.getRange(1, 1, 1, headers.length).setValues([headers]).setFontWeight('bold');
     sh.setFrozenRows(1);
   }

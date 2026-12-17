@@ -1,0 +1,251 @@
+<!doctype html>
+<html lang="ru">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Отзывы · АгроЧудо — Тайный Санта волонтёров Брянского ГАУ</title>
+<meta name="description" content="Подарки получены! Делись впечатлениями о Тайном Санте «АгроЧудо», добавляй фото подарка и читай истории других участников.">
+<meta name="theme-color" content="#070b1c">
+<meta property="og:type" content="website">
+<meta property="og:title" content="Отзывы · АгроЧудо: дарим тепло друг другу">
+<meta property="og:description" content="Расскажи, каким был твой подарок от тайного Санты, и покажи фото — история останется на стене отзывов.">
+<meta property="og:locale" content="ru_RU">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'%3E%3Ctext y='.9em' font-size='88'%3E%F0%9F%8E%81%3C/text%3E%3C/svg%3E">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=Unbounded:wght@500;600;700;800&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="assets/styles.css?v=11">
+</head>
+<body class="reviews-page">
+
+<div class="bg" aria-hidden="true">
+  <div class="bg-aurora bg-aurora--1"></div>
+  <div class="bg-aurora bg-aurora--2"></div>
+  <div class="bg-aurora bg-aurora--3"></div>
+  <div class="bg-grid"></div>
+</div>
+<div class="snow" aria-hidden="true"><canvas id="snowCanvas"></canvas></div>
+
+<header class="nav" id="nav">
+  <a class="brand" href="index.html">
+    <span class="brand-mark" aria-hidden="true">🌾</span>
+    <span class="brand-text">АгроЧудо<small>Тайный Санта · БГАУ</small></span>
+  </a>
+  <nav class="nav-links" aria-label="Основная навигация">
+    <a href="index.html#how">Как это работает</a>
+    <a href="index.html#rules">Правила</a>
+    <a href="reviews.html" class="is-current" aria-current="page">Отзывы</a>
+  </nav>
+  <a class="btn btn--primary btn--sm nav-cta" href="#share">Оставить отзыв</a>
+</header>
+
+<main>
+
+  <!-- ================= ЗАГОЛОВОК ================= -->
+  <section class="rv-hero">
+    <div class="rv-hero-orn" aria-hidden="true">
+      <span class="rv-orn rv-orn--1">🎁</span>
+      <span class="rv-orn rv-orn--2">✨</span>
+      <span class="rv-orn rv-orn--3">💌</span>
+      <span class="rv-orn rv-orn--4">🎄</span>
+    </div>
+    <div class="container rv-hero-inner">
+      <span class="pill reveal"><span class="dot" aria-hidden="true"></span> Подарки вручены · делимся теплом</span>
+      <h1 class="rv-title reveal">Стена <span class="grad">впечатлений</span></h1>
+      <p class="rv-lead reveal">
+        Обмен подарками состоялся — и это было волшебно. Расскажи, что почувствовал(а),
+        когда распаковал(а) свой подарок, покажи фото и прочитай истории других участников.
+        Всё останется здесь.
+      </p>
+
+      <div class="rv-stats reveal" aria-label="Статистика отзывов">
+        <div class="rv-stat"><b id="statReviews">0</b><span>отзывов</span></div>
+        <div class="rv-stat"><b id="statPhotos">0</b><span>фото</span></div>
+        <div class="rv-stat"><b id="statRating">—</b><span>средняя оценка</span></div>
+      </div>
+
+      <div class="hero-actions reveal">
+        <a class="btn btn--primary" href="#share">Поделиться впечатлением <span aria-hidden="true">→</span></a>
+        <a class="btn btn--ghost" href="#wall">Смотреть отзывы</a>
+      </div>
+    </div>
+  </section>
+
+  <!-- ================= ФОРМА + СТЕНА ================= -->
+  <section class="section rv-section" id="wall">
+    <div class="container rv-layout">
+
+      <!-- Форма -->
+      <aside class="rv-form-col" id="share">
+        <div class="form-card rv-form-card" id="reviewCard">
+          <div class="rv-form-head">
+            <span class="eyebrow">Твоя история</span>
+            <h2>Оставить отзыв</h2>
+            <p>Пара тёплых слов и фото — и твой подарок останется в памяти. Отзыв появится на стене сразу.</p>
+          </div>
+
+          <form id="reviewForm" class="rv-form" novalidate>
+            <div class="field">
+              <label for="reviewName">Как тебя подписать <span class="req" aria-hidden="true">*</span></label>
+              <input id="reviewName" name="name" type="text" maxlength="40" placeholder="Аня С."
+                     autocomplete="name" required aria-required="true">
+              <p class="error" role="alert" data-error-for="reviewName"></p>
+            </div>
+
+            <div class="field">
+              <div class="field-top">
+                <label id="ratingLabel">Насколько волшебным был подарок?</label>
+                <span class="rating-word" id="ratingWord">Волшебно! ✨</span>
+              </div>
+              <div class="rating-input" id="ratingInput" role="radiogroup" aria-labelledby="ratingLabel">
+                <button type="button" class="star-btn is-on" data-value="1" role="radio" aria-checked="false" aria-label="1 из 5">★</button>
+                <button type="button" class="star-btn is-on" data-value="2" role="radio" aria-checked="false" aria-label="2 из 5">★</button>
+                <button type="button" class="star-btn is-on" data-value="3" role="radio" aria-checked="false" aria-label="3 из 5">★</button>
+                <button type="button" class="star-btn is-on" data-value="4" role="radio" aria-checked="false" aria-label="4 из 5">★</button>
+                <button type="button" class="star-btn is-on" data-value="5" role="radio" aria-checked="true" aria-label="5 из 5">★</button>
+              </div>
+              <input type="hidden" id="reviewRating" name="rating" value="5">
+            </div>
+
+            <div class="field">
+              <div class="field-top">
+                <label for="reviewText">Впечатления <span class="req" aria-hidden="true">*</span></label>
+                <span class="counter" id="reviewTextCounter">0 / 600</span>
+              </div>
+              <textarea id="reviewText" name="text" rows="5" maxlength="600" required aria-required="true"
+                        placeholder="Например: «Открываю коробку, а там…»"></textarea>
+              <p class="error" role="alert" data-error-for="reviewText"></p>
+            </div>
+
+            <div class="field">
+              <label for="reviewGift">Что было в подарке <span class="opt">необязательно</span></label>
+              <input id="reviewGift" name="gift" type="text" maxlength="60" placeholder="Кружка с котиком и какао">
+            </div>
+
+            <div class="field">
+              <label for="reviewPhotos">Фото <span class="opt">до 4 штук · необязательно</span></label>
+              <div class="photo-drop" id="photoDrop" tabindex="0" role="button" aria-label="Добавить фото подарка">
+                <span class="photo-drop-ico" aria-hidden="true">📷</span>
+                <span class="photo-drop-text">
+                  <b>Добавь фото подарка</b>
+                  <small>Нажми или перетащи сюда · JPG, PNG, WEBP</small>
+                </span>
+                <input id="reviewPhotos" type="file" accept="image/jpeg,image/png,image/webp,image/*" multiple hidden>
+              </div>
+              <div class="photo-previews" id="photoPreviews" hidden></div>
+              <p class="hint" id="photoHint">Фото автоматически сжимаются перед загрузкой — можно до 4 штук.</p>
+            </div>
+
+            <label class="check" id="consentWrap">
+              <input id="reviewConsent" type="checkbox" required aria-required="true">
+              <span class="check-box" aria-hidden="true"></span>
+              <span class="check-text">
+                Согласен(на), что имя, отзыв и фото появятся на сайте и их увидят все посетители.
+              </span>
+            </label>
+            <p class="error" role="alert" data-error-for="reviewConsent" style="margin-top:-8px"></p>
+
+            <div class="hp" aria-hidden="true">
+              <label for="reviewWebsite">Не заполняйте это поле</label>
+              <input id="reviewWebsite" name="website" type="text" tabindex="-1" autocomplete="off">
+            </div>
+
+            <div class="form-foot rv-form-foot">
+              <button class="btn btn--primary btn--wide" type="submit" id="reviewSubmit">
+                <span class="spinner" aria-hidden="true"></span>
+                <span class="btn-label">Опубликовать отзыв</span>
+              </button>
+              <p class="form-note" id="reviewNote">Отзыв появится на стене сразу после отправки.</p>
+            </div>
+          </form>
+
+          <div class="success rv-success" id="reviewSuccess" hidden>
+            <div class="success-icon" aria-hidden="true">💌</div>
+            <h3 id="reviewSuccessTitle">Спасибо за отзыв!</h3>
+            <p>Твоя история уже на стене — теперь её увидят все участники и гости сайта.</p>
+            <div class="rv-success-actions">
+              <button class="btn btn--primary btn--sm" type="button" id="reviewAgain">Оставить ещё один</button>
+              <button class="btn btn--ghost btn--sm" type="button" id="reviewSeeWall">К отзывам</button>
+            </div>
+          </div>
+        </div>
+
+        <p class="rv-form-aside">
+          Отзывы хранятся в таблице организатора. Хочешь убрать свой отзыв или фото — напиши
+          <a data-cfg="supportContact" href="https://vk.ru/wengardium" target="_blank" rel="noopener">в поддержку</a>.
+        </p>
+      </aside>
+
+      <!-- Стена отзывов -->
+      <div class="rv-wall-col">
+        <div class="rv-wall-head" id="wallHead">
+          <div>
+            <span class="eyebrow">Что говорят участники</span>
+            <h2>Отзывы <span class="rv-count" id="wallCount"></span></h2>
+          </div>
+          <div class="rv-filters" role="tablist" aria-label="Фильтр отзывов">
+            <button type="button" class="rv-filter is-active" data-filter="all" role="tab" aria-selected="true">Все</button>
+            <button type="button" class="rv-filter" data-filter="photo" role="tab" aria-selected="false">С фото</button>
+          </div>
+        </div>
+
+        <div class="rv-demo-note" id="demoNote" hidden>
+          Демо-режим: отзывы сохраняются только в этом браузере.
+        </div>
+
+        <div class="rv-wall" id="reviewsWall" aria-live="polite"></div>
+
+        <div class="rv-empty" id="wallEmpty" hidden>
+          <span class="rv-empty-ico" aria-hidden="true">🕯️</span>
+          <b id="wallEmptyTitle">Пока здесь тихо</b>
+          <p id="wallEmptyText">Стань первым, кто поделится впечатлениями о подарке.</p>
+        </div>
+
+        <div class="rv-error" id="wallError" hidden>
+          <span class="rv-empty-ico" aria-hidden="true">❄️</span>
+          <b>Не получилось загрузить отзывы</b>
+          <p id="wallErrorText">Проверь интернет и попробуй ещё раз.</p>
+          <button class="btn btn--ghost btn--sm" type="button" id="wallRetry">Повторить</button>
+        </div>
+      </div>
+
+    </div>
+  </section>
+
+</main>
+
+<footer class="footer">
+  <div class="container">
+    <div class="footer-bottom" style="margin-top:0;border-top:none;padding-top:0">
+      <span>© 2026 Волонтёры Брянского ГАУ · Сделано с любовью к Новому году</span>
+      <a href="index.html">← На главную</a>
+    </div>
+  </div>
+</footer>
+
+<div class="toast" id="toast" role="status" aria-live="polite"></div>
+
+<!-- Просмотр фото -->
+<div class="lightbox" id="lightbox" hidden role="dialog" aria-modal="true" aria-label="Просмотр фото">
+  <button class="lightbox-close" type="button" id="lbClose" aria-label="Закрыть">✕</button>
+  <button class="lightbox-nav lightbox-prev" type="button" id="lbPrev" aria-label="Предыдущее фото">‹</button>
+  <figure class="lightbox-figure">
+    <img id="lbImg" alt="">
+    <figcaption id="lbCaption"></figcaption>
+  </figure>
+  <button class="lightbox-nav lightbox-next" type="button" id="lbNext" aria-label="Следующее фото">›</button>
+</div>
+
+<noscript>
+  <div style="position:fixed;inset:0;z-index:100;display:grid;place-items:center;background:#070b1c;padding:24px;text-align:center">
+    <p style="max-width:420px;color:#f3f6ff;font:16px/1.6 Inter,system-ui,sans-serif">
+      Для отзывов нужен JavaScript. Включи его в настройках браузера и обнови страницу.
+    </p>
+  </div>
+</noscript>
+
+<script src="assets/config.js?v=11"></script>
+<script src="assets/snow.js?v=10"></script>
+<script src="assets/reviews.js?v=11"></script>
+</body>
+</html>
